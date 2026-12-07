@@ -48,7 +48,6 @@ def sxenonnt(
     :return: strax context
 
     """
-
     if saltax_mode not in SALTAX_MODES:
         raise ValueError(f"saltax_mode must be one of {SALTAX_MODES} but got {saltax_mode}.")
 
@@ -57,23 +56,19 @@ def sxenonnt(
     st = context(output_folder=output_folder, run_without_proper_run_id=True, **_kwargs)
 
     # Register deregistered plugins when replacing DAQReader by PMTResponseAndDAQ
-    st.register(
-        (
-            straxen.DAQReader,
-            straxen.AqmonHits,
-            straxen.VetoIntervals,
-            straxen.VetoProximity,
-        )
-    )
+    st.register((
+        straxen.DAQReader,
+        straxen.AqmonHits,
+        straxen.VetoIntervals,
+        straxen.VetoProximity,
+    ))
     # Register saltax plugins
-    st.register(
-        (
-            saltax.SChunkCsvInput,
-            saltax.SPeaklets,
-            saltax.SPulseProcessing,
-            saltax.SPMTResponseAndDAQ,
-        )
-    )
+    st.register((
+        saltax.SChunkCsvInput,
+        saltax.SPeaklets,
+        saltax.SPulseProcessing,
+        saltax.SPMTResponseAndDAQ,
+    ))
 
     # Add saltax mode
     st.set_config({"saltax_mode": saltax_mode})
@@ -115,28 +110,24 @@ def sxenonnt(
     st.deregister_plugins_with_missing_dependencies()
 
     # Set config about instruction generation
-    st.set_config(
-        {
-            "generator_name": generator_name,
-            "generator_kwargs": {
-                **kwargs,
-                "mode": simu_mode,
-                "nestid": nestid,
-                "rate": rate,
-                "output_folder": output_folder,
-            },
-        }
-    )
+    st.set_config({
+        "generator_name": generator_name,
+        "generator_kwargs": {
+            **kwargs,
+            "mode": simu_mode,
+            "nestid": nestid,
+            "rate": rate,
+            "output_folder": output_folder,
+        },
+    })
 
     if unblind:
         st.set_config({"event_info_function": "disabled"})
 
-    st.set_config(
-        {
-            "deterministic_seed": True,
-            "raw_records_file_size_target": MAX_RAW_RECORDS_FILE_SIZE_MB,
-        }
-    )
+    st.set_config({
+        "deterministic_seed": True,
+        "raw_records_file_size_target": MAX_RAW_RECORDS_FILE_SIZE_MB,
+    })
 
     st.set_context_config({"forbid_creation_of": straxen.daqreader.DAQReader.provides})
 
