@@ -59,9 +59,9 @@ class SPeaklets(straxen.Peaklets):
                 | (records["channel"] < self.n_tpc_pmts)
             ]
         elif self.saltax_mode == "simu":
-            records = records[(records["channel"] >= self.schannel_starts_at)]
+            records = records[records["channel"] >= self.schannel_starts_at]
         elif self.saltax_mode == "data":
-            records = records[(records["channel"] < self.n_tpc_pmts)]
+            records = records[records["channel"] < self.n_tpc_pmts]
         else:
             raise ValueError(f"Unknown saltax_mode {self.saltax_mode}")
 
